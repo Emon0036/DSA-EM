@@ -1,3 +1,4 @@
+import { advanced } from "./course.js";
 import test from "node:test";
 import { strict as assert } from "node:assert";
 import { readFileSync, mkdtempSync, rmSync } from "node:fs";
@@ -6,6 +7,9 @@ import { tmpdir } from "node:os";
 import { programs } from "./examples.js";
 test("all C++ sample outputs", () => {
   let a = programs(readFileSync("lessons.txt", "utf8"));
+  const extra = advanced(readFileSync("advanced.cpp.txt", "utf8"));
+  assert.equal(extra.length, 50);
+  a.push(...extra);
   let src =
     "#include <bits/stdc++.h>\n" +
     a
@@ -21,7 +25,12 @@ test("all C++ sample outputs", () => {
       )
       .join("") +
     "int main(){" +
-    a.map((_, i) => "lesson" + i + "::run(); std::cout<<std::endl;").join("") +
+    a
+      .map(
+        (_, i) =>
+          "lesson" + i + "::run(); std::cout<<std::noboolalpha<<std::endl;",
+      )
+      .join("") +
     "}";
   let dir = mkdtempSync(tmpdir() + "/dsa-");
   try {

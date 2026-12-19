@@ -1,0 +1,747 @@
+[
+ [
+  "1.1",
+  28,
+  "Algorithms"
+ ],
+ [
+  "1.2",
+  37,
+  "Algorithms as a technology"
+ ],
+ [
+  "2.1",
+  44,
+  "Insertion sort"
+ ],
+ [
+  "2.2",
+  53,
+  "Analyzing algorithms"
+ ],
+ [
+  "2.3",
+  64,
+  "Designing algorithms"
+ ],
+ [
+  "3.1",
+  86,
+  "O-notation, Ω-notation, and Θ-notation"
+ ],
+ [
+  "3.2",
+  91,
+  "Asymptotic notation: formal definitions"
+ ],
+ [
+  "3.3",
+  103,
+  "Standard notations and common functions"
+ ],
+ [
+  "4.1",
+  125,
+  "Multiplying square matrices"
+ ],
+ [
+  "4.2",
+  131,
+  "Strassen’s algorithm for matrix multiplication"
+ ],
+ [
+  "4.3",
+  138,
+  "The substitution method for solving recurrences"
+ ],
+ [
+  "4.4",
+  144,
+  "The recursion-tree method for solving recurrences"
+ ],
+ [
+  "4.5",
+  153,
+  "The master method for solving recurrences"
+ ],
+ [
+  "4.6",
+  160,
+  "Proof of the continuous master theorem"
+ ],
+ [
+  "4.7",
+  170,
+  "Akra-Bazzi recurrences"
+ ],
+ [
+  "5.1",
+  184,
+  "The hiring problem"
+ ],
+ [
+  "5.2",
+  189,
+  "Indicator random variables"
+ ],
+ [
+  "5.3",
+  194,
+  "Randomized algorithms"
+ ],
+ [
+  "5.4",
+  202,
+  "Probabilistic analysis and further uses of indicator random variables"
+ ],
+ [
+  "6.1",
+  229,
+  "Heaps"
+ ],
+ [
+  "6.2",
+  233,
+  "Maintaining the heap property"
+ ],
+ [
+  "6.3",
+  236,
+  "Building a heap"
+ ],
+ [
+  "6.4",
+  240,
+  "The heapsort algorithm"
+ ],
+ [
+  "6.5",
+  243,
+  "Priority queues"
+ ],
+ [
+  "7.1",
+  255,
+  "Description of quicksort"
+ ],
+ [
+  "7.2",
+  261,
+  "Performance of quicksort"
+ ],
+ [
+  "7.3",
+  267,
+  "A randomized version of quicksort"
+ ],
+ [
+  "7.4",
+  268,
+  "Analysis of quicksort"
+ ],
+ [
+  "8.1",
+  284,
+  "Lower bounds for sorting"
+ ],
+ [
+  "8.2",
+  288,
+  "Counting sort"
+ ],
+ [
+  "8.3",
+  292,
+  "Radix sort"
+ ],
+ [
+  "8.4",
+  297,
+  "Bucket sort"
+ ],
+ [
+  "9.1",
+  313,
+  "Minimum and maximum"
+ ],
+ [
+  "9.2",
+  315,
+  "Selection in expected linear time"
+ ],
+ [
+  "9.3",
+  324,
+  "Selection in worst-case linear time"
+ ],
+ [
+  "10.1",
+  344,
+  "Simple array-based data structures: arrays, matrices, stacks, queues"
+ ],
+ [
+  "10.2",
+  352,
+  "Linked lists"
+ ],
+ [
+  "10.3",
+  359,
+  "Representing rooted trees"
+ ],
+ [
+  "11.1",
+  369,
+  "Direct-address tables"
+ ],
+ [
+  "11.2",
+  371,
+  "Hash tables"
+ ],
+ [
+  "11.3",
+  380,
+  "Hash functions"
+ ],
+ [
+  "11.4",
+  394,
+  "Open addressing"
+ ],
+ [
+  "11.5",
+  404,
+  "Practical considerations"
+ ],
+ [
+  "12.1",
+  418,
+  "What is a binary search tree?"
+ ],
+ [
+  "12.2",
+  423,
+  "Querying a binary search tree"
+ ],
+ [
+  "12.3",
+  429,
+  "Insertion and deletion"
+ ],
+ [
+  "13.1",
+  442,
+  "Properties of red-black trees"
+ ],
+ [
+  "13.2",
+  447,
+  "Rotations"
+ ],
+ [
+  "13.3",
+  451,
+  "Insertion"
+ ],
+ [
+  "13.4",
+  462,
+  "Deletion"
+ ],
+ [
+  "14.1",
+  482,
+  "Rod cutting"
+ ],
+ [
+  "14.2",
+  495,
+  "Matrix-chain multiplication"
+ ],
+ [
+  "14.3",
+  506,
+  "Elements of dynamic programming"
+ ],
+ [
+  "14.4",
+  521,
+  "Longest common subsequence"
+ ],
+ [
+  "14.5",
+  529,
+  "Optimal binary search trees"
+ ],
+ [
+  "15.1",
+  553,
+  "An activity-selection problem"
+ ],
+ [
+  "15.2",
+  563,
+  "Elements of the greedy strategy"
+ ],
+ [
+  "15.3",
+  570,
+  "Huffman codes"
+ ],
+ [
+  "15.4",
+  581,
+  "Offline caching"
+ ],
+ [
+  "16.1",
+  594,
+  "Aggregate analysis"
+ ],
+ [
+  "16.2",
+  599,
+  "The accounting method"
+ ],
+ [
+  "16.3",
+  603,
+  "The potential method"
+ ],
+ [
+  "16.4",
+  608,
+  "Dynamic tables"
+ ],
+ [
+  "17.1",
+  633,
+  "Dynamic order statistics"
+ ],
+ [
+  "17.2",
+  640,
+  "How to augment a data structure"
+ ],
+ [
+  "17.3",
+  644,
+  "Interval trees"
+ ],
+ [
+  "18.1",
+  660,
+  "Definition of B-trees"
+ ],
+ [
+  "18.2",
+  664,
+  "Basic operations on B-trees"
+ ],
+ [
+  "18.3",
+  675,
+  "Deleting a key from a B-tree"
+ ],
+ [
+  "19.1",
+  683,
+  "Disjoint-set operations"
+ ],
+ [
+  "19.2",
+  687,
+  "Linked-list representation of disjoint sets"
+ ],
+ [
+  "19.3",
+  692,
+  "Disjoint-set forests"
+ ],
+ [
+  "19.4",
+  697,
+  "Analysis of union by rank with path compression"
+ ],
+ [
+  "20.1",
+  718,
+  "Representations of graphs"
+ ],
+ [
+  "20.2",
+  724,
+  "Breadth-first search"
+ ],
+ [
+  "20.3",
+  736,
+  "Depth-first search"
+ ],
+ [
+  "20.4",
+  746,
+  "Topological sort"
+ ],
+ [
+  "20.5",
+  750,
+  "Strongly connected components"
+ ],
+ [
+  "21.1",
+  763,
+  "Growing a minimum spanning tree"
+ ],
+ [
+  "21.2",
+  769,
+  "The algorithms of Kruskal and Prim"
+ ],
+ [
+  "22.1",
+  794,
+  "The Bellman-Ford algorithm"
+ ],
+ [
+  "22.2",
+  800,
+  "Single-source shortest paths in directed acyclic graphs"
+ ],
+ [
+  "22.3",
+  804,
+  "Dijkstra’s algorithm"
+ ],
+ [
+  "22.4",
+  812,
+  "Difference constraints and shortest paths"
+ ],
+ [
+  "22.5",
+  820,
+  "Proofs of shortest-paths properties"
+ ],
+ [
+  "23.1",
+  841,
+  "Shortest paths and matrix multiplication"
+ ],
+ [
+  "23.2",
+  849,
+  "The Floyd-Warshall algorithm"
+ ],
+ [
+  "23.3",
+  858,
+  "Johnson’s algorithm for sparse graphs"
+ ],
+ [
+  "24.1",
+  870,
+  "Flow networks"
+ ],
+ [
+  "24.2",
+  876,
+  "The Ford-Fulkerson method"
+ ],
+ [
+  "24.3",
+  897,
+  "Maximum bipartite matching"
+ ],
+ [
+  "25.1",
+  912,
+  "Maximum bipartite matching (revisited)"
+ ],
+ [
+  "25.2",
+  927,
+  "The stable-marriage problem"
+ ],
+ [
+  "25.3",
+  936,
+  "The Hungarian algorithm for the assignment problem"
+ ],
+ [
+  "26.1",
+  972,
+  "The basics of fork-join parallelism"
+ ],
+ [
+  "26.2",
+  998,
+  "Parallel matrix multiplication"
+ ],
+ [
+  "26.3",
+  1004,
+  "Parallel merge sort"
+ ],
+ [
+  "27.1",
+  1026,
+  "Waiting for an elevator"
+ ],
+ [
+  "27.2",
+  1030,
+  "Maintaining a search list"
+ ],
+ [
+  "27.3",
+  1038,
+  "Online caching"
+ ],
+ [
+  "28.1",
+  1060,
+  "Solving systems of linear equations"
+ ],
+ [
+  "28.2",
+  1077,
+  "Inverting matrices"
+ ],
+ [
+  "28.3",
+  1084,
+  "Symmetric positive-definite matrices and least-squares approximation"
+ ],
+ [
+  "29.1",
+  1101,
+  "Linear programming formulations and algorithms"
+ ],
+ [
+  "29.2",
+  1110,
+  "Formulating problems as linear programs"
+ ],
+ [
+  "29.3",
+  1118,
+  "Duality"
+ ],
+ [
+  "30.1",
+  1134,
+  "Representing polynomials"
+ ],
+ [
+  "30.2",
+  1142,
+  "The DFT and FFT"
+ ],
+ [
+  "30.3",
+  1152,
+  "FFT circuits"
+ ],
+ [
+  "31.1",
+  1166,
+  "Elementary number-theoretic notions"
+ ],
+ [
+  "31.2",
+  1174,
+  "Greatest common divisor"
+ ],
+ [
+  "31.3",
+  1181,
+  "Modular arithmetic"
+ ],
+ [
+  "31.4",
+  1190,
+  "Solving modular linear equations"
+ ],
+ [
+  "31.5",
+  1196,
+  "The Chinese remainder theorem"
+ ],
+ [
+  "31.6",
+  1201,
+  "Powers of an element"
+ ],
+ [
+  "31.7",
+  1206,
+  "The RSA public-key cryptosystem"
+ ],
+ [
+  "31.8",
+  1215,
+  "Primality testing"
+ ],
+ [
+  "32.1",
+  1237,
+  "The naive string-matching algorithm"
+ ],
+ [
+  "32.2",
+  1240,
+  "The Rabin-Karp algorithm"
+ ],
+ [
+  "32.3",
+  1247,
+  "String matching with finite automata"
+ ],
+ [
+  "32.4",
+  1257,
+  "The Knuth-Morris-Pratt algorithm"
+ ],
+ [
+  "32.5",
+  1270,
+  "Suffix arrays"
+ ],
+ [
+  "33.1",
+  1296,
+  "Clustering"
+ ],
+ [
+  "33.2",
+  1308,
+  "Multiplicative-weights algorithms"
+ ],
+ [
+  "33.3",
+  1317,
+  "Gradient descent"
+ ],
+ [
+  "34.1",
+  1350,
+  "Polynomial time"
+ ],
+ [
+  "34.2",
+  1360,
+  "Polynomial-time verification"
+ ],
+ [
+  "34.3",
+  1366,
+  "NP-completeness and reducibility"
+ ],
+ [
+  "34.4",
+  1381,
+  "NP-completeness proofs"
+ ],
+ [
+  "34.5",
+  1391,
+  "NP-complete problems"
+ ],
+ [
+  "35.1",
+  1426,
+  "The vertex-cover problem"
+ ],
+ [
+  "35.2",
+  1430,
+  "The traveling-salesperson problem"
+ ],
+ [
+  "35.3",
+  1437,
+  "The set-covering problem"
+ ],
+ [
+  "35.4",
+  1443,
+  "Randomization and linear programming"
+ ],
+ [
+  "35.5",
+  1449,
+  "The subset-sum problem"
+ ],
+ [
+  "A.1",
+  1469,
+  "Summation formulas and properties"
+ ],
+ [
+  "A.2",
+  1475,
+  "Bounding summations"
+ ],
+ [
+  "B.1",
+  1484,
+  "Sets"
+ ],
+ [
+  "B.2",
+  1490,
+  "Relations"
+ ],
+ [
+  "B.3",
+  1493,
+  "Functions"
+ ],
+ [
+  "B.4",
+  1497,
+  "Graphs"
+ ],
+ [
+  "B.5",
+  1503,
+  "Trees"
+ ],
+ [
+  "C.1",
+  1514,
+  "Counting"
+ ],
+ [
+  "C.2",
+  1522,
+  "Probability"
+ ],
+ [
+  "C.3",
+  1529,
+  "Discrete random variables"
+ ],
+ [
+  "C.4",
+  1536,
+  "The geometric and binomial distributions"
+ ],
+ [
+  "C.5",
+  1543,
+  "The tails of the binomial distribution"
+ ],
+ [
+  "D.1",
+  1557,
+  "Matrices and matrix operations"
+ ],
+ [
+  "D.2",
+  1563,
+  "Basic matrix properties"
+ ]
+]

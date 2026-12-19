@@ -93,3 +93,12 @@ export function binary(target) {
     },
   ];
 }
+export function advanced(raw) {
+  return Array.from(raw.matchAll(/([^#]+)\n#([^\n]+)/g), (m) => ({
+    cpp:
+      "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n" +
+      m[1].trim().replace(/^/gm, "  ") +
+      "\n  return 0;\n}",
+    expected: m[2].trim(),
+  }));
+}

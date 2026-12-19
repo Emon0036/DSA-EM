@@ -1,0 +1,563 @@
+int a[]={7,-4,1,6,3,9};
+auto first=minmax(a[0],a[1]); int lo=first.first,hi=first.second;
+for(int i=2;i<6;i+=2){
+  auto [x,y]=minmax(a[i],a[i+1]);
+  lo=min(lo,x); hi=max(hi,y);
+}
+cout<<lo<<" "<<hi;
+#-4 9
+int n=6; long long count=0;
+for(int i=1;i<=n;++i)
+  for(int j=i;j<=n;j+=i) ++count;
+cout<<count;
+#14
+struct Node{int x; Node *l,*r;};
+Node c{3},b{2},a{1,&b,&c};
+stack<pair<Node*,bool>> s;
+s.push({&a,false});
+while(!s.empty()){
+  auto [p,ready]=s.top(); s.pop();
+  if(!p) continue;
+  if(ready){cout<<p->x<<" "; continue;}
+  s.push({p,true}); s.push({p->r,false}); s.push({p->l,false});
+}
+#2 3 1
+unsigned a[]={1,2,1,3},s=0,x=0,y=0;
+for(auto v:a) s^=v;
+unsigned mask=s&-s;
+for(auto v:a) (v&mask?x:y)^=v;
+cout<<min(x,y)<<" "<<max(x,y);
+#2 3
+vector<int> a={3,4,-1,1};
+int n=a.size();
+for(int i=0;i<n;++i)
+  while(a[i]>=1 && a[i]<=n && a[a[i]-1]!=a[i])
+    swap(a[i],a[a[i]-1]);
+int i=0;
+while(i<n && a[i]==i+1) ++i;
+cout<<i+1;
+#2
+string s="abba"; vector<int> last(256,-1);
+int start=0,len=0,l=0;
+for(int r=0;r<(int)s.size();++r){
+  unsigned char c=s[r];
+  l=max(l,last[c]+1); last[c]=r;
+  if(r-l+1>len){len=r-l+1; start=l;}
+}
+cout<<s.substr(start,len)<<" "<<len;
+#ab 2
+struct Node{int v; Node* next;};
+Node a{1},b{2},c{3}; a.next=&b;b.next=&c;c.next=&b;
+Node *head=&a,*slow=head,*fast=head;
+while(fast && fast->next){
+  slow=slow->next; fast=fast->next->next;
+  if(slow!=fast) continue;
+  for(slow=head;slow!=fast;slow=slow->next) fast=fast->next;
+  cout<<slow->v; return 0;
+}
+cout<<"no cycle";
+#2
+vector<pair<int,int>> st; st.reserve(100);
+auto push=[&](int x){st.emplace_back(x,st.empty()?x:min(x,st.back().second));};
+push(5);push(2);push(2);st.pop_back();
+cout<<st.back().second;
+#2
+stack<int> in,out;
+auto pop=[&](){
+  if(out.empty()) while(!in.empty()){
+    out.push(in.top());in.pop();
+  }
+  if(out.empty()) throw underflow_error("empty queue");
+  int v=out.top();out.pop();return v;
+};
+in.push(1);in.push(2);cout<<pop()<<" ";
+in.push(3);cout<<pop()<<" "<<pop();
+#1 2 3
+struct Cache{
+  size_t cap;
+  list<pair<char,int>> q;
+  unordered_map<char,list<pair<char,int>>::iterator> pos;
+  optional<int> get(char k){
+    if(!pos.count(k)) return nullopt;
+    q.splice(q.begin(),q,pos.at(k));return q.front().second;
+  }
+  void put(char k,int x){
+    if(!cap) return;
+    if(get(k)){q.front().second=x;return;}
+    if(q.size()==cap){pos.erase(q.back().first);q.pop_back();}
+    q.emplace_front(k,x);pos[k]=q.begin();
+  }
+};
+Cache c{2}; c.put('A',1);c.put('B',2);c.get('A');c.put('C',3);
+for(auto [k,v]:c.q) cout<<k;
+#CA
+int n=9; double p=0.25;
+double expected=p*n;
+for(int i=1;i<=n;++i) expected+=(1-p)*i/n;
+cout<<expected;
+#6
+vector<int> a={1,2,2,2,4,7};
+int x=2;
+auto boundary=[&](bool strict){
+  int lo=0,hi=a.size();
+  while(lo<hi){
+    int mid=lo+(hi-lo)/2;
+    if(strict?a[mid]>x:a[mid]>=x) hi=mid;
+    else lo=mid+1;
+  }
+  return lo;
+};
+int l=boundary(false),r=boundary(true);
+if(l==r) cout<<"-1 -1"; else cout<<l<<" "<<r-1;
+#1 3
+vector<int> a={2,2,4,7,7,9};
+int l=2,r=7;
+cout<<(l>r?0:upper_bound(a.begin(),a.end(),r)-lower_bound(a.begin(),a.end(),l));
+#5
+vector<int> a={7,2,5,10,8}; int days=2;
+long long l=*max_element(a.begin(),a.end()),r=accumulate(a.begin(),a.end(),0LL);
+while(l<r){
+  long long m=l+(r-l)/2,load=0; int d=1;
+  for(int x:a){
+    if(load+x>m){++d;load=0;}
+    load+=x;
+  }
+  if(d<=days) r=m; else l=m+1;
+}
+cout<<l;
+#18
+vector<int> a={2,3,4,5,1};
+int swaps=0,tests=0;
+for(int end=a.size()-1;end>0;--end){
+  bool moved=false;
+  for(int j=0;j<end;++j){
+    ++tests;
+    if(a[j]>a[j+1]){swap(a[j],a[j+1]);++swaps;moved=true;}
+  }
+  if(!moved) break;
+}
+cout<<swaps<<" "<<tests;
+#4 10
+vector<pair<int,char>> a={{2,'a'},{2,'b'},{1,'x'}};
+for(auto i=a.begin();i!=a.end();++i){
+  auto j=min_element(i,a.end(),[](auto x,auto y){return x.first<y.first;});
+  if(i!=j) iter_swap(i,j);
+}
+for(auto [key,id]:a)cout<<id;
+#xba
+vector<int> a={4,3,2,1}; long long shifts=0;
+for(auto i=a.begin();i!=a.end();++i){
+  auto j=upper_bound(a.begin(),i,*i);
+  shifts+=i-j;
+  rotate(j,i,i+1);
+}
+cout<<shifts;
+#6
+vector<int> a={2,4,1,3,5},tmp(a.size());
+function<long long(int,int)> countInv=[&](int l,int r)->long long{
+  if(r-l<=1)return 0;
+  int m=(l+r)/2,i=l,j=m;
+  long long ans=countInv(l,m)+countInv(m,r);
+  for(int k=l;k<r;k++){
+    if(j==r || (i<m && a[i]<=a[j])) tmp[k]=a[i++];
+    else{tmp[k]=a[j++]; ans+=m-i;}
+  }
+  copy(tmp.begin()+l,tmp.begin()+r,a.begin()+l);return ans;
+};
+cout<<countInv(0,a.size());
+#3
+vector<int> a={1,2,0,0,2,1};
+int lo=0,i=0,hi=int(a.size())-1;
+while(i<=hi){
+  if(a[i]==0)swap(a[lo++],a[i++]);
+  else if(a[i]==1)++i;
+  else swap(a[i],a[hi--]);
+}
+for(int v:a)cout<<v;
+#001122
+vector<pair<int,char>> a={{2,'A'},{-1,'B'},{2,'C'}},b(a.size());
+int cnt[101]={};
+for(auto p:a)++cnt[p.first+50];
+partial_sum(cnt,cnt+101,cnt);
+for(int i=int(a.size())-1;i>=0;--i)b[--cnt[a[i].first+50]]=a[i];
+for(auto p:b)cout<<p.second;
+#BAC
+vector<int> a={-1,0,1,2,-1,-4};
+sort(a.begin(),a.end());int n=a.size();
+for(int i=0;i+2<n;++i){
+  if(i && a[i]==a[i-1])continue;
+  int l=i+1,r=n-1;
+  while(l<r){
+    long long s=0LL+a[i]+a[l]+a[r];
+    if(s<0)++l;
+    else if(s>0)--r;
+    else{
+      cout<<a[i]<<","<<a[l]<<","<<a[r]<<" ";
+      int x=a[l],y=a[r];
+      while(l<r && a[l]==x)++l;
+      while(l<r && a[r]==y)--r;
+    }
+  }
+}
+#-1,-1,2 -1,0,1
+string s="ADOBECODEBANC",t="ABC";
+if(t.empty())return 0;
+int need[256]={},missing=t.size(),l=0,start=0,len=INT_MAX;
+for(unsigned char c:t)++need[c];
+for(int r=0;r<(int)s.size();++r){
+  if(need[(unsigned char)s[r]]-->0)--missing;
+  while(!missing){
+    if(r-l+1<len){len=r-l+1;start=l;}
+    if(++need[(unsigned char)s[l++]]>0)++missing;
+  }
+}
+if(len!=INT_MAX)cout<<s.substr(start,len);
+#BANC
+unordered_map<long long,long long> freq{{0,1}};
+long long p=0,k=0,ans=0;
+for(int x:{1,-1,1,-1}){
+  p+=x;ans+=freq[p-k];++freq[p];
+}
+cout<<ans;
+#4
+vector<long long> a={5,-3,5};
+long long total=0,mx=0,mn=0,best=LLONG_MIN,worst=LLONG_MAX;
+for(auto x:a){
+  total+=x;mx=max(x,mx+x);mn=min(x,mn+x);
+  best=max(best,mx);worst=min(worst,mn);
+}
+cout<<(best<0?best:max(best,total-worst));
+#10
+vector<int> h={2,1,5,6,2,3,0};
+stack<int> s;long long ans=0;
+for(int i=0;i<int(h.size());i++){
+  while(!s.empty() && h[s.top()]>=h[i]){
+    int x=h[s.top()];s.pop();
+    int j=s.empty()?-1:s.top();
+    ans=max(ans,1LL*x*(i-j-1));
+  }
+  s.push(i);
+}
+cout<<ans;
+#10
+struct Node{Node *l,*r;};
+Node b{},c{},a{&b,&c};int best=0;
+function<int(Node*)> height=[&](Node* p){
+  if(!p)return 0;
+  int l=height(p->l),r=height(p->r);
+  best=max(best,l+r);return 1+max(l,r);
+};
+height(&a);cout<<best;
+#2
+struct Node{int val; Node *l,*r;};
+Node c{6},b{15,&c},a{10,nullptr,&b};
+function<bool(Node*,long long,long long)> valid=[&](Node* p,long long lo,long long hi){
+  return !p || (lo<p->val && p->val<hi && valid(p->l,lo,p->val) && valid(p->r,p->val,hi));
+};
+cout<<boolalpha<<valid(&a,LLONG_MIN,LLONG_MAX);
+#false
+priority_queue<int,vector<int>,greater<int>> q;
+int k=3;
+for(int x:{4,5,8,2,10}){
+  q.push(x); if(int(q.size())>k)q.pop();
+  if(int(q.size())==k)cout<<q.top()<<" ";
+}
+#4 4 5
+struct Node{map<char,int> next;vector<int> ids;};
+vector<Node> t(1);
+vector<string> words={"cat","car","cart","card"};
+vector<int> freq={3,4,2,5};
+for(int i=0;i<4;++i){
+  int u=0;
+  for(char c:words[i]){
+    if(!t[u].next.count(c)){
+      t[u].next[c]=t.size(); t.emplace_back();
+    }
+    u=t[u].next.at(c);
+    auto& v=t[u].ids; v.push_back(i);
+    sort(v.begin(),v.end(),[&](int a,int b){
+      return freq[a]!=freq[b]?freq[a]>freq[b]:words[a]<words[b];
+    });
+    if(v.size()>3)v.pop_back();
+  }
+}
+int u=0;
+for(char c:string("ca"))u=t[u].next.at(c);
+for(int i:t[u].ids)cout<<words[i]<<" ";
+#card car cat
+int n=4;
+vector<pair<int,int>> edges={{0,1},{2,3},{0,2}};
+vector<int> offset(n+1),dst(edges.size());
+for(auto [u,v]:edges)++offset[u+1];
+partial_sum(offset.begin(),offset.end(),offset.begin());
+auto cursor=offset;
+for(auto [u,v]:edges)dst[cursor[u]++]=v;
+for(int i=offset[0];i<offset[1];i++)cout<<dst[i]<<" ";
+#1 2
+vector<string> g={"010","110","000"};
+int n=g.size(),m=g[0].size(),dir[]={1,0,-1,0,1};
+vector<vector<array<int,2>>> d(n,vector<array<int,2>>(m,{-1,-1}));
+queue<array<int,3>> q;q.push({0,0,0});d[0][0][0]=0;
+while(!q.empty()){
+  auto [x,y,b]=q.front();q.pop();
+  if(x==n-1 && y==m-1){cout<<d[x][y][b];return 0;}
+  for(int k=0;k<4;k++){
+    int i=x+dir[k],j=y+dir[k+1];
+    if(i<0 || i>=n || j<0 || j>=m)continue;
+    int z=b+(g[i][j]=='1');
+    if(z>1 || d[i][j][z]!=-1)continue;
+    d[i][j][z]=d[x][y][b]+1;q.push({i,j,z});
+  }
+}
+cout<<-1;
+#4
+vector<vector<int>> g={{1},{0,2},{3},{2}},rev(4);
+vector<int> order,id(4,-1),seen(4);
+for(int u=0;u<4;u++)for(int v:g[u])rev[v].push_back(u);
+function<void(int)> dfs=[&](int u){
+  seen[u]=1;for(int v:g[u])if(!seen[v])dfs(v);
+  order.push_back(u);
+};
+function<void(int,int)> label=[&](int u,int c){
+  id[u]=c;for(int v:rev[u])if(id[v]<0)label(v,c);
+};
+for(int i=0;i<4;i++)if(!seen[i])dfs(i);
+reverse(order.begin(),order.end());int k=0;
+for(int u:order)if(id[u]<0)label(u,k++);
+for(int c:id)cout<<c;
+#0011
+vector<vector<int>> g={{2},{2},{3},{}};
+vector<int> deg(4);queue<int> q;int processed=0;bool unique=true;
+for(auto& a:g)for(int v:a)++deg[v];
+for(int u=0;u<4;u++)if(!deg[u])q.push(u);
+while(!q.empty()){
+  if(q.size()>1)unique=false;
+  int u=q.front();q.pop();processed++;
+  for(int v:g[u])if(!--deg[v])q.push(v);
+}
+cout<<(processed<4?"cycle":unique?"unique":"multiple");
+#multiple
+vector<vector<pair<int,int>>> g={{{1,5},{2,11}},{{2,5}},{}};
+using T=tuple<long long,int,int>;
+priority_queue<T,vector<T>,greater<T>> pq;
+vector<array<long long,2>> d(3,{LLONG_MAX,LLONG_MAX});
+d[0][0]=0;pq.emplace(0,0,0);
+while(!pq.empty()){
+  auto [cost,u,b]=pq.top();pq.pop();
+  if(cost!=d[u][b])continue;
+  for(auto [v,w]:g[u])for(int z=b;z<=1;z++){
+    auto next=cost+(z>b?w/2:w);
+    if(next<d[v][z]){d[v][z]=next;pq.emplace(next,v,z);}
+  }
+}
+cout<<min(d[2][0],d[2][1]);
+#5
+int n=4;
+vector<tuple<int,int,int>> e={{0,1,1},{1,2,1},{2,1,-2},{0,3,5}};
+vector<vector<int>> g(n);
+for(auto [u,v,w]:e)g[u].push_back(v);
+vector<long long> d(n,LLONG_MAX);d[0]=0;
+for(int i=1;i<n;i++)for(auto [u,v,w]:e)
+  if(d[u]!=LLONG_MAX)d[v]=min(d[v],d[u]+w);
+vector<bool> bad(n);queue<int> q;
+for(auto [u,v,w]:e)if(d[u]!=LLONG_MAX && d[v]>d[u]+w){
+  q.push(v);bad[v]=true;
+}
+while(!q.empty()){
+  int u=q.front();q.pop();
+  for(int v:g[u])if(!bad[v]){q.push(v);bad[v]=true;}
+}
+for(bool b:bad)cout<<b;
+#0110
+int n=3;
+vector<tuple<int,int,int>> e={{0,1,2},{1,2,-3},{0,2,4}};
+vector<long long> h(n,0);
+for(int i=0;i<n;i++)for(auto [u,v,w]:e)
+  if(h[v]>h[u]+w){
+    if(i==n-1){cout<<"negative cycle";return 0;}
+    h[v]=h[u]+w;
+  }
+using P=pair<long long,int>;
+vector<vector<P>> g(n);
+for(auto [u,v,w]:e)g[u].push_back({w+h[u]-h[v],v});
+for(int s=0;s<n;s++){
+  vector<long long> d(n,LLONG_MAX);d[s]=0;
+  priority_queue<P,vector<P>,greater<P>> q;q.push({0,s});
+  while(!q.empty()){
+    auto [du,u]=q.top();q.pop();if(d[u]!=du)continue;
+    for(auto [w,v]:g[u])if(du+w<d[v]){
+      d[v]=du+w;q.push({d[v],v});
+    }
+  }
+  for(int v=0;v<n;v++)if(d[v]!=LLONG_MAX)cout<<d[v]-h[s]+h[v]<<" ";
+}
+#0 2 -1 0 -3 0
+// Initially edges 0-1 and 1-2. Operations Q, D, Q.
+vector<tuple<char,int,int>> ops={{'Q',0,2},{'D',1,2},{'Q',0,2}};
+vector<int> p(3,-1);
+function<int(int)> root=[&](int x){return p[x]<0?x:p[x]=root(p[x]);};
+auto join=[&](int a,int b){
+  a=root(a);b=root(b);if(a==b)return;
+  if(p[a]>p[b])swap(a,b);
+  p[a]+=p[b];p[b]=a;
+};
+join(0,1);string ans;
+reverse(ops.begin(),ops.end());
+for(auto [op,a,b]:ops){
+  if(op=='D')join(a,b);
+  else ans+=(root(a)==root(b)?'1':'0');
+}
+reverse(ans.begin(),ans.end());cout<<ans;
+#10
+// Small graph version. DFS per non-tree edge, O(VE).
+vector<vector<pair<int,int>>> tree={{{1,1}},{{0,1},{2,2}},{{1,2}}};
+vector<tuple<int,int,int>> extra={{0,2,2}};
+function<int(int,int,int)> pathMax=[&](int u,int parent,int target){
+  if(u==target)return INT_MIN;
+  for(auto [v,w]:tree[u])if(v!=parent){
+    int m=pathMax(v,u,target);
+    if(m!=INT_MAX)return max(m,w);
+  }
+  return INT_MAX; // toy weights strictly below INT_MAX
+};
+bool unique=true;
+for(auto [u,v,w]:extra)if(pathMax(u,-1,v)==w)unique=false;
+cout<<boolalpha<<unique;
+#false
+// (finish,start,profit)
+vector<tuple<int,int,int>> a={{3,1,4},{5,3,4},{5,1,12}};
+sort(a.begin(),a.end());vector<int> ends;vector<long long> dp(1,0);
+for(auto [end,start,value]:a){
+  int j=upper_bound(ends.begin(),ends.end(),start)-ends.begin();
+  dp.push_back(max(dp.back(),dp[j]+value));ends.push_back(end);
+}
+cout<<dp.back();
+#12
+vector<pair<int,int>> a={{10,60},{20,100},{30,120}};
+sort(a.begin(),a.end(),[](auto x,auto y){
+  return 1LL*x.second*y.first>1LL*y.second*x.first;
+});
+int remaining=50;double fractional=0;vector<int> dp(51);
+for(auto [w,v]:a){
+  int take=min(w,remaining);fractional+=double(v)*take/w;remaining-=take;
+  for(int j=50;j>=w;--j)dp[j]=max(dp[j],dp[j-w]+v);
+}
+cout<<fractional<<" "<<dp[50];
+#240 220
+priority_queue<long long,vector<long long>,greater<long long>> q;
+for(int f:{2,3,7,8})q.push(f);
+long long bits=0;
+while(q.size()>1){
+  auto x=q.top();q.pop();x+=q.top();q.pop();
+  bits+=x;q.push(x);
+}
+cout<<bits;
+#37
+vector<int> a={2,3,2};
+auto solve=[&](int l,int r){
+  long long prev=0,best=0;
+  for(int i=l;i<r;i++){
+    auto next=max(best,prev+a[i]);prev=best;best=next;
+  }
+  return best;
+};
+int n=a.size();
+cout<<(n==1?max(0,a[0]):max(solve(0,n-1),solve(1,n)));
+#3
+vector<int> coins={1,2};int target=3;
+vector<long long> comb(target+1),seq(target+1);
+comb[0]=seq[0]=1;
+for(int c:coins)for(int i=c;i<=target;++i)comb[i]+=comb[i-c];
+for(int i=1;i<=target;++i)for(int c:coins)if(i>=c)seq[i]+=seq[i-c];
+cout<<comb[target]<<" "<<seq[target];
+#2 3
+vector<pair<int,int>> items={{600000000,30},{400000000,40},{700000000,50}};
+int W=1000000000,S=0;
+for(auto [w,v]:items)S+=v;
+vector<long long> dp(S+1,LLONG_MAX);dp[0]=0;
+for(auto [w,v]:items)
+  for(int j=S;j>=v;--j)
+    if(dp[j-v]!=LLONG_MAX)dp[j]=min(dp[j],dp[j-v]+w);
+while(dp[S]>W)--S;
+cout<<S;
+#70
+string a="sea",b="eat",s;
+int m=a.size(),n=b.size();
+vector<vector<int>> d(m+1,vector<int>(n+1));
+for(int i=1;i<=m;i++)for(int j=1;j<=n;j++)
+  d[i][j]=a[i-1]==b[j-1]?1+d[i-1][j-1]:max(d[i-1][j],d[i][j-1]);
+int i=m,j=n;
+while(i && j){
+  if(a[i-1]==b[j-1]){s+=a[--i];--j;}
+  else if(d[i-1][j]>=d[i][j-1])--i;
+  else --j;
+}
+reverse(s.begin(),s.end());cout<<m+n-2*d[m][n]<<" "<<s;
+#2 ea
+vector<int> a={2,6,8,3,4,5,1},tail,id,par(a.size(),-1),ans;
+for(int i=0;i<(int)a.size();i++){
+  int p=lower_bound(tail.begin(),tail.end(),a[i])-tail.begin();
+  if(p)par[i]=id[p-1];
+  if(p==int(tail.size())){tail.push_back(a[i]);id.push_back(i);}
+  else{tail[p]=a[i];id[p]=i;}
+}
+if(!id.empty())for(int i=id.back();i!=-1;i=par[i])ans.push_back(a[i]);
+reverse(ans.begin(),ans.end());
+for(int x:ans)cout<<x<<" ";
+#2 3 4 5
+vector<int> a={1,2,2},cur;
+sort(a.begin(),a.end());
+function<void(int)> dfs=[&](int start){
+  cout<<"[";for(int x:cur)cout<<x;cout<<"] ";
+  for(int i=start;i<(int)a.size();i++){
+    if(i>start && a[i]==a[i-1])continue;
+    cur.push_back(a[i]);dfs(i+1);cur.pop_back();
+  }
+};
+dfs(0);
+#[] [1] [12] [122] [2] [22]
+vector<int> a={8,-2,8,3},b=a;
+sort(b.begin(),b.end());b.erase(unique(b.begin(),b.end()),b.end());
+vector<int> bit(b.size()+1);long long ans=0;int seen=0;
+for(int x:a){
+  int r=1+int(lower_bound(b.begin(),b.end(),x)-b.begin());
+  int smallerOrEqual=0;
+  for(int i=r;i>0;i-=i&-i)smallerOrEqual+=bit[i];
+  ans+=seen++-smallerOrEqual;
+  for(int i=r;i<(int)bit.size();i+=i&-i)++bit[i];
+}
+cout<<ans;
+#3
+// Initially all zero. Half-open intervals [l,r).
+int n=5;vector<long long> sum(4*n),tag(4*n);
+auto apply=[&](int u,int len,long long x){
+  sum[u]+=x*len;tag[u]+=x;
+};
+function<long long(int,int,int,int,int,long long)> op=
+[&](int u,int l,int r,int a,int b,long long add)->long long{
+  if(b<=l || r<=a)return 0;
+  if(a<=l && r<=b){apply(u,r-l,add);return sum[u];}
+  int m=(l+r)/2;
+  apply(2*u,m-l,tag[u]);apply(2*u+1,r-m,tag[u]);tag[u]=0;
+  long long ans=op(2*u,l,m,a,b,add)+op(2*u+1,m,r,a,b,add);
+  sum[u]=sum[2*u]+sum[2*u+1];return ans;
+};
+op(1,0,n,0,4,3);op(1,0,n,2,5,1);
+cout<<op(1,0,n,1,4,0);
+#11
+string p="ABA";vector<int> pi(p.size());
+for(int i=1,j=0;i<(int)p.size();i++){
+  while(j && p[i]!=p[j])j=pi[j-1];
+  if(p[i]==p[j])++j;
+  pi[i]=j;
+}
+int q=0,pos=0;
+for(string chunk:{"AB","ABA"})for(char c:chunk){
+  while(q && p[q]!=c)q=pi[q-1];
+  if(p[q]==c)++q;
+  if(q==(int)p.size()){
+    cout<<pos+1-q<<" ";q=pi[q-1];
+  }
+  ++pos;
+}
+#0 2

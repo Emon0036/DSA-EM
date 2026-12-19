@@ -49,7 +49,10 @@ import raw from "./lessons.txt?raw";
 import { parse, values, binary } from "./course";
 import "@fontsource/noto-sans-bengali/bengali-400.css";
 import "./style.css";
-const lessons = programs(raw),
+import { chapters, enrich } from "./prep";
+import { Chapter, Practice, Mode } from "./Practice";
+const drills = enrich(programs(raw)),
+  lessons = [...drills, ...chapters],
   groups = [...new Set(lessons.map((x) => x.group))];
 const symbols = [
   GraduationCap,
@@ -361,13 +364,15 @@ function Notes({ l, i }) {
 }
 const current = () =>
   lessons.find((x) => x.slug === location.hash.slice(1)) ||
-  lessons.find((x) => !x.frames);
+  drills.find((x) => !x.frames);
 const toggle = (list, x) =>
   list.includes(x) ? list.filter((y) => y !== x) : [...list, x];
 function App() {
   let [l, select] = state(current),
     [open, expand] = state([l.group]),
     [menu, show] = state(false),
+    [mode, setMode] = saved("practice-mode", 0),
+    [review, setReview] = saved("retry", []),
     [dark, theme] = saved("dark", false),
     [done, complete] = saved("done", []),
     [marks, mark] = saved("marks", []),
@@ -377,12 +382,14 @@ function App() {
     book = marks.includes(l.slug),
     finished = done.includes(l.slug),
     level = groups.indexOf(l.group);
+  const pct = Math.round((done.length * 100) / lessons.length);
   function modal(x) {
     popup(x);
     search("");
   }
   function load(x) {
     select(x);
+    if (l.id && !x.id) setMode(0);
     expand((o) => (o.includes(x.group) ? o : [x.group]));
     show(false);
     modal("");
@@ -412,7 +419,7 @@ function App() {
       window.removeEventListener("hashchange", hash);
       window.removeEventListener("keydown", key);
     };
-  }, []);
+  }, [l]);
   effect(() => {
     document.title = l.name + " · DSA Notes";
     document.documentElement.classList.toggle("dark", dark);
@@ -420,7 +427,9 @@ function App() {
   let results = lessons.filter(
     (x) =>
       (dialog !== "Bookmarks" || marks.includes(x.slug)) &&
-      [x.name, x.group, x.intro, x.idea]
+      (dialog !== "Review queue" || review.includes(x.slug)) &&
+      (dialog !== "Book index" || x.id) &&
+      [x.name, x.group, x.intro, x.idea, x.index]
         .join(" ")
         .toLowerCase()
         .includes(query.toLowerCase().trim()),
@@ -449,13 +458,29 @@ function App() {
           <div className="gap" />
           <kbd>Ctrl K</kbd>
         </button>
-        <div className="cap">Course content</div>
+        <div className="quick">
+          <button onClick={() => modal("Book index")}>
+            <BookOpen />
+            Book index
+          </button>
+          <button onClick={() => modal("Review queue")}>
+            <RotateCcw />
+            Review ({review.length})
+          </button>
+        </div>
         <div className="tree">
           {groups.map((g, k) => {
-            let I = symbols[k],
+            let I = symbols[k] || BookOpen,
               vis = open.includes(g);
             return (
               <div key={g}>
+                {k === 0 || k === 10 ? (
+                  <div className="cap">
+                    {k === 0
+                      ? "50 interview problems"
+                      : "CLRS · 35 chapters + A–D"}
+                  </div>
+                ) : null}
                 <button
                   className={"group " + (g === l.group ? "selected" : "")}
                   aria-expanded={vis}
@@ -490,13 +515,13 @@ function App() {
           <div className="row">
             <b>Your progress</b>
             <div className="gap" />
-            <strong>{done.length * 2}%</strong>
+            <strong>{pct}%</strong>
           </div>
           <div className="track">
-            <div style={{ width: done.length * 2 + "%" }} />
+            <div style={{ width: pct + "%" }} />
           </div>
           <small>
-            {done.length} of {lessons.length} lessons completed
+            {done.length} of {lessons.length} topics completed
           </small>
         </div>
       </aside>
@@ -543,22 +568,58 @@ function App() {
               {finished ? "Completed" : "Mark complete"}
             </button>
           </div>
-          <div className="meta row">
-            <span
-              className={"level level" + (level < 3 ? 0 : level < 7 ? 1 : 2)}
-            >
-              {level < 3 ? "Beginner" : level < 7 ? "Intermediate" : "Advanced"}
-            </span>
-            <Clock3 />
-            Time <b>O({l.time})</b>
-            <Database />
-            Space <b>O({l.space})</b>
-          </div>
-          <p className="intro" lang="bn">
-            {l.intro}
-          </p>
-          <Visual lesson={l} />
-          <Notes l={l} i={i} />
+          {l.id ? (
+            <Chapter l={l} saved={saved} drills={drills} visit={visit} />
+          ) : (
+            <>
+              <Mode mode={mode} set={setMode} />
+              {mode === 0 ? (
+                <Practice
+                  l={l}
+                  i={i}
+                  visit={visit}
+                  saved={saved}
+                  review={review.includes(l.slug)}
+                  toggle={() => setReview(toggle(review, l.slug))}
+                  next={() =>
+                    visit(
+                      drills[
+                        (i +
+                          1 +
+                          Math.floor(Math.random() * (drills.length - 1))) %
+                          drills.length
+                      ],
+                    )
+                  }
+                />
+              ) : (
+                <>
+                  <div className="meta row">
+                    <span
+                      className={
+                        "level level" + (level < 3 ? 0 : level < 7 ? 1 : 2)
+                      }
+                    >
+                      {level < 3
+                        ? "Beginner"
+                        : level < 7
+                          ? "Intermediate"
+                          : "Advanced"}
+                    </span>
+                    <Clock3 />
+                    Time <b>O({l.time})</b>
+                    <Database />
+                    Space <b>O({l.space})</b>
+                  </div>
+                  <p className="intro" lang="bn">
+                    {l.intro}
+                  </p>
+                  <Visual lesson={l} />
+                  <Notes l={l} i={i} />
+                </>
+              )}
+            </>
+          )}
           <footer className="row">
             {i > 0 && (
               <button onClick={() => visit(lessons[i - 1])}>
@@ -595,19 +656,37 @@ function App() {
               value={query}
               onChange={(e) => search(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && results.length) visit(results[0]);
+                if (e.key === "Enter" && results.length) {
+                  if (dialog === "Review queue") setMode(0);
+                  visit(results[0]);
+                }
               }}
             />
             {!results.length && (
               <p>
                 {dialog === "Bookmarks" && !marks.length
                   ? "Use the bookmark beside a lesson title to save it here."
-                  : "No matching lessons"}
+                  : dialog === "Review queue" && !review.length
+                    ? "Select Review later on an interview problem to add it here."
+                    : "No matching lessons"}
               </p>
             )}
             {results.map((x) => (
-              <button key={x.slug} onClick={() => visit(x)}>
-                {x.name}
+              <button
+                key={x.slug}
+                onClick={() => {
+                  if (dialog === "Review queue") setMode(0);
+                  visit(x);
+                }}
+              >
+                <span>
+                  {x.name}
+                  {x.title && (
+                    <small style={{ display: "block", marginTop: 4 }}>
+                      {x.title}
+                    </small>
+                  )}
+                </span>
                 <div className="gap" />
                 <small>{x.group}</small>
               </button>

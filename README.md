@@ -20,3 +20,4 @@ Tests use the compiled bundle from dist, exercise all lessons in jsdom and check
 ## Publishing
 
 GitHub Pages can serve the compiled gh-pages branch at / (root). To refresh that branch after a build, publish the contents of dist including .nojekyll. Select gh-pages and / (root) in Settings → Pages if publishing is disabled.
+
